@@ -11,7 +11,7 @@
   <meta property="og:description" content="I build systems that stay up. Python, Linux and cloud — turning small tools into reliable infrastructure." />
   <meta property="og:image" content="linkedin_profile_headshot.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0f14'/%3E%3Cpath d='M20 18l12 14-12 14' stroke='%23ff6a2b' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36 46h10' stroke='%23f4f4f5' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTYnIGZpbGw9JyMwZDBmMTQnLz48cGF0aCBkPSdNMjAgMThsMTIgMTQtMTIgMTQnIHN0cm9rZT0nI2ZmNmEyYicgc3Ryb2tlLXdpZHRoPSc2JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnLz48cGF0aCBkPSdNMzYgNDZoMTAnIHN0cm9rZT0nI2Y0ZjRmNScgc3Ryb2tlLXdpZHRoPSc2JyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48L3N2Zz4=" />
   <link rel="preload" as="image" href="linkedin_profile_headshot.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +30,7 @@
             heading: '#f4f4f5',
             body: '#a1a1aa',
             muted: '#8b8b94',
-            faint: '#71717a',
+            faint: '#85858e',
             line: 'rgba(255,255,255,0.08)',
             lineHi: 'rgba(255,255,255,0.16)',
             success: '#22c55e',
@@ -58,7 +58,7 @@
       --text: #f4f4f5;
       --body: #a1a1aa;
       --muted: #8b8b94;
-      --faint: #71717a;
+      --faint: #85858e;
       --accent: #ff6a2b;
       --accent-soft: rgba(255, 106, 43, 0.12);
       --success: #22c55e;
@@ -123,6 +123,7 @@
       transition: transform 0.25s var(--ease);
     }
     .skip-link:focus { transform: translateY(0); }
+    #main:focus { outline: none; }
 
     .container-page {
       width: 100%;
@@ -343,6 +344,10 @@
     }
     @media (min-width: 768px) {
       :root { --header-h: 80px; }
+    }
+    @media (max-width: 359px) {
+      .lang-wrap { display: none; }
+      .container-page { padding-inline: 1.15rem; }
     }
 
     .brand { display: inline-flex; align-items: center; gap: 0.7rem; }
@@ -1691,7 +1696,7 @@
       position: relative;
       z-index: 2;
       margin-top: 0.8rem;
-      color: rgba(255, 255, 255, 0.38);
+      color: rgba(255, 255, 255, 0.55);
       font-family: "JetBrains Mono", monospace;
       font-size: 0.5rem;
       letter-spacing: 0.1em;
@@ -1867,6 +1872,7 @@
       position: relative;
       max-width: 56rem;
       margin-inline: auto;
+      margin-top: 2.75rem;
       text-align: center;
     }
     .quotes-shell::before {
@@ -2190,7 +2196,7 @@
       letter-spacing: -0.04em;
       line-height: 1;
     }
-    .sticker-dev .dev-sub { font-size: 0.42rem; letter-spacing: 0.14em; opacity: 0.7; }
+    .sticker-dev .dev-sub { font-size: 0.42rem; letter-spacing: 0.14em; opacity: 0.9; }
     @media (max-width: 767px) {
       .sticker-dev { width: 60px; height: 60px; right: 3%; top: 7%; }
       .sticker-dev .dev-word { font-size: 0.95rem; }
@@ -2279,6 +2285,13 @@
       flex-direction: column;
       align-items: center;
       gap: 0.7rem;
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
+    }
+    .floating-actions.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
     }
     @media (min-width: 768px) {
       .floating-actions { right: 2rem; bottom: 2rem; }
@@ -2495,17 +2508,17 @@
       </a>
       <div class="header-actions">
         <div class="lang-wrap" id="langWrap">
-          <button type="button" class="lang-pill" id="langBtn" aria-expanded="false" aria-controls="langMenu" aria-haspopup="true">
+          <button type="button" class="lang-pill" id="langBtn" aria-expanded="false" aria-controls="langMenu">
             <svg class="icon icon-xs" aria-hidden="true"><use href="#i-globe"></use></svg>
             <span>EN</span>
             <svg class="icon icon-xs" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
           </button>
-          <div class="lang-menu" id="langMenu" role="menu" aria-label="Language">
-            <button type="button" class="lang-option is-active" role="menuitem">
+          <div class="lang-menu" id="langMenu" role="group" aria-label="Language">
+            <button type="button" class="lang-option is-active">
               English
               <svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg>
             </button>
-            <button type="button" class="lang-option" role="menuitem" disabled>
+            <button type="button" class="lang-option" disabled>
               বাংলা <span class="soon">soon</span>
             </button>
           </div>
@@ -2576,7 +2589,7 @@
     </div>
   </div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-grid-bg" aria-hidden="true"></div>
@@ -2709,7 +2722,7 @@
             </div>
           </a>
 
-          <a class="project-card" href="https://github.com/AshikRahmanOP" target="_blank" rel="noopener noreferrer" data-reveal data-delay="2">
+          <a class="project-card" href="https://github.com/AshikRahmanOP/Unicircle" target="_blank" rel="noopener noreferrer" data-reveal data-delay="2">
             <div class="project-cover" style="--cover: linear-gradient(135deg, #083344 0%, #0e7490 58%, #06b6d4 100%);">
               <span class="folder-tab"><span class="tab-num">03</span></span>
               <span class="cover-arrow" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-arrow-up-right"></use></svg></span>
@@ -2725,7 +2738,7 @@
             </div>
           </a>
 
-          <a class="project-card" href="https://github.com/AshikRahmanOP" target="_blank" rel="noopener noreferrer" data-reveal>
+          <a class="project-card" href="https://github.com/AshikRahmanOP/HostelManagementSystem" target="_blank" rel="noopener noreferrer" data-reveal>
             <div class="project-cover" style="--cover: linear-gradient(135deg, #3f2506 0%, #b45309 58%, #f59e0b 100%);">
               <span class="folder-tab"><span class="tab-num">04</span></span>
               <span class="cover-arrow" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-arrow-up-right"></use></svg></span>
@@ -2775,17 +2788,1211 @@
         </div>
       </div>
     </section>
-    <!-- @@STATS@@ -->
-    <!-- @@SERVICES@@ -->
-    <!-- @@ARSENAL@@ -->
-    <!-- @@GITHUB@@ -->
-    <!-- @@CREDENTIALS@@ -->
-    <!-- @@TESTIMONIALS@@ -->
+    <section class="section section--tight" id="stats" aria-label="Key numbers">
+      <div class="container-page">
+        <div class="stats-shell" data-reveal>
+          <div class="stats-grid">
+            <div class="stat-cell">
+              <span class="stat-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#i-shield"></use></svg></span>
+              <p class="stat-number"><span data-count="93.7" data-decimals="1">0</span><span class="stat-suffix">%</span></p>
+              <p class="stat-label">Extraction attempts blocked</p>
+              <p class="stat-caption">Hybrid WAF research · 16 strategies</p>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#i-database"></use></svg></span>
+              <p class="stat-number"><span data-count="26044" data-decimals="0">0</span></p>
+              <p class="stat-label">Labelled Bangla records</p>
+              <p class="stat-caption">HumanAI-Bangla dataset</p>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#i-flask"></use></svg></span>
+              <p class="stat-number"><span data-count="90" data-decimals="0">0</span><span class="stat-suffix">+</span></p>
+              <p class="stat-label">Headless tests passing</p>
+              <p class="stat-caption">Throttle Brawl · CI on 3 Python versions</p>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#i-graduation"></use></svg></span>
+              <p class="stat-number"><span data-count="3.51" data-decimals="2">0</span><span class="stat-suffix">/4.0</span></p>
+              <p class="stat-label">CGPA at AIUB</p>
+              <p class="stat-caption">B.Sc. CSE · coursework ends Dec 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container-page services-grid">
+        <div class="services-sticky" data-reveal>
+          <span class="eyebrow"><span class="eyebrow-dot"></span>What I do</span>
+          <h2 class="display-title" id="services-title">Reliability is the feature.</h2>
+          <p class="section-sub">I like the unglamorous parts — monitoring, automation and quiet systems that never wake anyone at 3&nbsp;a.m.</p>
+          <a class="services-link" href="#stack">
+            See the toolkit
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+
+        <ul class="service-list">
+          <li class="service-row" data-reveal>
+            <div class="service-inner">
+              <span class="service-num">01</span>
+              <span class="service-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#i-activity"></use></svg></span>
+              <div class="service-copy">
+                <h3 class="service-title">Monitoring &amp; uptime</h3>
+                <p class="service-desc">Scheduled checks, alert routing and small dashboards that catch a failure before a user does.</p>
+              </div>
+              <span class="service-arrow" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-arrow-up-right"></use></svg></span>
+            </div>
+          </li>
+          <li class="service-row" data-reveal data-delay="1">
+            <div class="service-inner">
+              <span class="service-num">02</span>
+              <span class="service-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#i-cloud"></use></svg></span>
+              <div class="service-copy">
+                <h3 class="service-title">Cloud &amp; containers</h3>
+                <p class="service-desc">Docker-first deployments, CI pipelines and AWS fundamentals — reproducible by design, not by memory.</p>
+              </div>
+              <span class="service-arrow" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-arrow-up-right"></use></svg></span>
+            </div>
+          </li>
+          <li class="service-row" data-reveal data-delay="2">
+            <div class="service-inner">
+              <span class="service-num">03</span>
+              <span class="service-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#i-terminal"></use></svg></span>
+              <div class="service-copy">
+                <h3 class="service-title">Backend &amp; automation</h3>
+                <p class="service-desc">Python tools, scripts and APIs that remove repetitive work and leave a clean audit trail behind.</p>
+              </div>
+              <span class="service-arrow" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-arrow-up-right"></use></svg></span>
+            </div>
+          </li>
+          <li class="service-row" data-reveal data-delay="3">
+            <div class="service-inner">
+              <span class="service-num">04</span>
+              <span class="service-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#i-shield"></use></svg></span>
+              <div class="service-copy">
+                <h3 class="service-title">Security-minded builds</h3>
+                <p class="service-desc">Least-privilege access and safe data handling, informed by a WAF paper that blocked 93.7% of extraction attempts.</p>
+              </div>
+              <span class="service-arrow" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-arrow-up-right"></use></svg></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container-page">
+        <div class="section-head" data-reveal>
+          <div class="section-head__main">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Tech arsenal</span>
+            <h2 class="display-title" id="stack-title">The toolkit, organised.</h2>
+            <p class="section-sub">Click a folder. The tools I reach for most, grouped by where they live in the stack.</p>
+          </div>
+          <div class="section-head__actions">
+            <a class="btn btn-outline" href="https://github.com/AshikRahmanOP" target="_blank" rel="noopener noreferrer">
+              See it on GitHub
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="arsenal-grid">
+          <article class="arsenal-card" data-tone="orange" data-arsenal data-reveal>
+            <div class="arsenal-stage">
+              <div class="fan" aria-hidden="true">
+                <span class="tech-chip" title="HTML5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="CSS3"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="Tailwind CSS"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="PHP"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+              </div>
+              <div class="folder-visual">
+                <span class="folder-back"></span>
+                <span class="folder-front">
+                  <span class="folder-count">FOLDER 01</span>
+                  <span class="folder-glyph" aria-hidden="true"><svg class="icon icon-xl"><use href="#i-code"></use></svg></span>
+                </span>
+              </div>
+            </div>
+            <div class="arsenal-body">
+              <div class="arsenal-title-row">
+                <h3 class="arsenal-title">Frontend</h3>
+                <span class="arsenal-count">05 tools</span>
+              </div>
+              <p class="arsenal-desc">Interfaces that load fast, read clearly and stay out of the way.</p>
+              <p class="sr-only">Tools in this folder: HTML5, CSS3, JavaScript, Tailwind CSS, PHP.</p>
+              <button type="button" class="fan-toggle" aria-expanded="false">
+                <span class="toggle-label">Open</span>
+                <span class="toggle-sym" aria-hidden="true">+</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="arsenal-card" data-tone="teal" data-arsenal data-reveal data-delay="1">
+            <div class="arsenal-stage">
+              <div class="fan" aria-hidden="true">
+                <span class="tech-chip" title="Python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="Linux"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="Docker"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="AWS"><img class="aws-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="MySQL"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="GitHub Actions"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+              </div>
+              <div class="folder-visual">
+                <span class="folder-back"></span>
+                <span class="folder-front">
+                  <span class="folder-count">FOLDER 02</span>
+                  <span class="folder-glyph" aria-hidden="true"><svg class="icon icon-xl"><use href="#i-cloud"></use></svg></span>
+                </span>
+              </div>
+            </div>
+            <div class="arsenal-body">
+              <div class="arsenal-title-row">
+                <h3 class="arsenal-title">Backend &amp; Cloud</h3>
+                <span class="arsenal-count">06 tools</span>
+              </div>
+              <p class="arsenal-desc">Where the services run, scale, and recover without a manual.</p>
+              <p class="sr-only">Tools in this folder: Python, Linux, Docker, AWS, MySQL, GitHub Actions.</p>
+              <button type="button" class="fan-toggle" aria-expanded="false">
+                <span class="toggle-label">Open</span>
+                <span class="toggle-sym" aria-hidden="true">+</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="arsenal-card" data-tone="amber" data-arsenal data-reveal data-delay="2">
+            <div class="arsenal-stage">
+              <div class="fan" aria-hidden="true">
+                <span class="tech-chip" title="Git"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="GitHub"><img class="invert-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="pytest"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytest/pytest-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="VS Code"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="Postman"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+                <span class="tech-chip" title="Bash"><img class="aws-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="" width="27" height="27" loading="lazy" decoding="async" /></span>
+              </div>
+              <div class="folder-visual">
+                <span class="folder-back"></span>
+                <span class="folder-front">
+                  <span class="folder-count">FOLDER 03</span>
+                  <span class="folder-glyph" aria-hidden="true"><svg class="icon icon-xl"><use href="#i-wrench"></use></svg></span>
+                </span>
+              </div>
+            </div>
+            <div class="arsenal-body">
+              <div class="arsenal-title-row">
+                <h3 class="arsenal-title">Tools &amp; DevOps</h3>
+                <span class="arsenal-count">06 tools</span>
+              </div>
+              <p class="arsenal-desc">The loop that keeps everything honest — tests, reviews, repeatable releases.</p>
+              <p class="sr-only">Tools in this folder: Git, GitHub, pytest, VS Code, Postman, Bash.</p>
+              <button type="button" class="fan-toggle" aria-expanded="false">
+                <span class="toggle-label">Open</span>
+                <span class="toggle-sym" aria-hidden="true">+</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="github" aria-labelledby="github-title">
+      <div class="container-page">
+        <div class="section-head" data-reveal>
+          <div class="section-head__main">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Open source</span>
+            <h2 class="display-title" id="github-title">Shipping in public.</h2>
+            <p class="section-sub">Most of what I learn ends up as a repo, a test or a small tool. This is what a year of building looks like.</p>
+          </div>
+          <div class="section-head__actions">
+            <a class="btn btn-primary" href="https://github.com/AshikRahmanOP" target="_blank" rel="noopener noreferrer">
+              Follow on GitHub
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contribution data below is generated as a visual placeholder. Wire it to the GitHub API or a cached JSON file for live activity. -->
+        <div class="gh-card" data-reveal>
+          <div class="gh-head">
+            <div>
+              <p class="gh-label">Contributions this year</p>
+              <a class="gh-user" href="https://github.com/AshikRahmanOP" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"></use></svg>
+                @AshikRahmanOP
+              </a>
+            </div>
+            <div class="gh-total-wrap">
+              <p class="gh-total"><span id="ghTotal">0</span></p>
+              <p class="gh-total-label">contributions</p>
+            </div>
+          </div>
+
+          <div class="gh-scroll" id="ghScroll">
+            <div class="gh-inner">
+              <div class="gh-months" id="ghMonths" aria-hidden="true"></div>
+              <div class="gh-grid" id="ghGrid" role="img" aria-label="GitHub contribution activity over the last year"></div>
+            </div>
+          </div>
+
+          <div class="gh-legend">
+            <span>A year of commits, CI runs and small fixes.</span>
+            <span class="legend-scale">
+              Less
+              <span class="contrib legend-cell" data-level="0" aria-hidden="true"></span>
+              <span class="contrib legend-cell" data-level="1" aria-hidden="true"></span>
+              <span class="contrib legend-cell" data-level="2" aria-hidden="true"></span>
+              <span class="contrib legend-cell" data-level="3" aria-hidden="true"></span>
+              <span class="contrib legend-cell" data-level="4" aria-hidden="true"></span>
+              More
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="credentials" aria-labelledby="credentials-title">
+      <div class="container-page">
+        <div class="section-head" data-reveal>
+          <div class="section-head__main">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Credentials</span>
+            <h2 class="display-title" id="credentials-title">Receipts, not claims.</h2>
+            <p class="section-sub">Certifications and research that back the work — some still in the oven, all with a paper trail.</p>
+          </div>
+          <div class="section-head__actions">
+            <a class="btn btn-outline" href="https://linkedin.com/in/md-ashiqur-rahman-836532383" target="_blank" rel="noopener noreferrer">
+              LinkedIn profile
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="cred-viewport" data-reveal>
+          <div class="cred-stage" id="credStage" role="region" aria-roledescription="carousel" aria-label="Credentials">
+            <button type="button" class="cred-card is-active" data-index="0"
+              data-title="Account for the Data, Not the Request"
+              data-short="WAF paper"
+              data-issuer="Journal paper · 5-member team with faculty"
+              data-type="Journal paper"
+              data-date="2026"
+              data-status="Under review"
+              data-tone="amber"
+              data-desc="A hybrid firewall that limits credentialed data extraction. Authorised exports pulled 40,000 of 50,000 records; per-role exposure limits blocked 93.7% of 16 extraction strategies with no false positives."
+              data-href="https://github.com/AshikRahmanOP"
+              data-mark="WAF"
+              data-code="RESEARCH · 2026"
+              aria-label="Show credential: Account for the Data, Not the Request" aria-pressed="true">
+              <span class="cred-top">
+                <span class="cred-mark">WAF</span>
+                <span class="cred-date">2026</span>
+              </span>
+              <span class="cred-mid">
+                <span class="cred-kicker">Journal paper</span>
+                <span class="cred-title">Account for the Data, Not the Request</span>
+              </span>
+              <span class="cred-foot">Research · Under review</span>
+              <svg class="cred-ghost icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+            </button>
+
+            <button type="button" class="cred-card" data-index="1"
+              data-title="HumanAI-Bangla"
+              data-short="Bangla AI"
+              data-issuer="Research paper · 3-member team"
+              data-type="Research paper"
+              data-date="2026"
+              data-status="In preparation"
+              data-tone="muted"
+              data-desc="26,044 Bangla social-media records labelled human-written, AI-assisted or AI-generated, with a fine-tuned XLM-RoBERTa baseline at 0.81 macro-F1."
+              data-href="https://github.com/AshikRahmanOP"
+              data-mark="AI"
+              data-code="RESEARCH · 2026"
+              aria-label="Show credential: HumanAI-Bangla" aria-pressed="false">
+              <span class="cred-top">
+                <span class="cred-mark">AI</span>
+                <span class="cred-date">2026</span>
+              </span>
+              <span class="cred-mid">
+                <span class="cred-kicker">Research paper</span>
+                <span class="cred-title">HumanAI-Bangla</span>
+              </span>
+              <span class="cred-foot">Dataset · In preparation</span>
+              <svg class="cred-ghost icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+            </button>
+
+            <button type="button" class="cred-card" data-index="2"
+              data-title="Microsoft Intune Fundamentals"
+              data-short="Intune"
+              data-issuer="Microsoft Learn"
+              data-type="Course"
+              data-date="2026"
+              data-status="In progress"
+              data-tone="amber"
+              data-desc="Endpoint management foundations — device enrolment, compliance policies and app protection across Windows and mobile. Currently working through the Microsoft Learn path."
+              data-href="https://learn.microsoft.com/"
+              data-mark="MS"
+              data-code="COURSE · 2026"
+              aria-label="Show credential: Microsoft Intune Fundamentals" aria-pressed="false">
+              <span class="cred-top">
+                <span class="cred-mark">MS</span>
+                <span class="cred-date">2026</span>
+              </span>
+              <span class="cred-mid">
+                <span class="cred-kicker">Course</span>
+                <span class="cred-title">Microsoft Intune Fundamentals</span>
+              </span>
+              <span class="cred-foot">Microsoft Learn · In progress</span>
+              <svg class="cred-ghost icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+            </button>
+
+            <button type="button" class="cred-card" data-index="3"
+              data-title="Google Cloud Language Program"
+              data-short="Google Cloud"
+              data-issuer="Google Cloud"
+              data-type="Program"
+              data-date="2025"
+              data-status="Verified credential"
+              data-tone="green"
+              data-desc="Cloud fundamentals and hands-on labs through Google Cloud's language program — compute, storage and IAM basics."
+              data-href="https://cloud.google.com/"
+              data-mark="GC"
+              data-code="PROGRAM · 2025"
+              aria-label="Show credential: Google Cloud Language Program" aria-pressed="false">
+              <span class="cred-top">
+                <span class="cred-mark">GC</span>
+                <span class="cred-date">2025</span>
+              </span>
+              <span class="cred-mid">
+                <span class="cred-kicker">Program</span>
+                <span class="cred-title">Google Cloud Language Program</span>
+              </span>
+              <span class="cred-foot">Google Cloud · 2025</span>
+              <svg class="cred-ghost icon" aria-hidden="true"><use href="#i-cloud"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="cred-details" data-reveal>
+          <div class="cred-meta">
+            <span class="cred-chip" id="credType">Journal paper</span>
+            <span class="cred-date-label mono" id="credDate">2026</span>
+            <span class="cred-status" id="credStatusWrap" data-tone="amber">
+              <span class="sdot" aria-hidden="true"></span>
+              <span id="credStatus">Under review</span>
+            </span>
+          </div>
+          <h3 class="cred-title-lg" id="credTitle">Account for the Data, Not the Request</h3>
+          <p class="cred-issuer" id="credIssuer">Journal paper · 5-member team with faculty</p>
+          <p class="cred-desc" id="credDesc">A hybrid firewall that limits credentialed data extraction. Authorised exports pulled 40,000 of 50,000 records; per-role exposure limits blocked 93.7% of 16 extraction strategies with no false positives.</p>
+          <div class="cred-actions">
+            <button type="button" class="btn btn-outline" id="credInspect">
+              Inspect
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-code"></use></svg>
+            </button>
+            <a class="btn btn-primary" id="credVerify" href="https://github.com/AshikRahmanOP" target="_blank" rel="noopener noreferrer">
+              Verify
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="cred-nav" data-reveal>
+          <button type="button" class="nav-btn" id="credPrev" aria-label="Previous credential">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+          </button>
+          <div class="cred-thumbs" id="credThumbs" role="group" aria-label="Choose a credential"></div>
+          <button type="button" class="nav-btn" id="credNext" aria-label="Next credential">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+        </div>
+        <p class="cred-help"><span id="credCounter">01 / 04</span> <span aria-hidden="true">·</span> Use <kbd>←</kbd> <kbd>→</kbd> to browse</p>
+      </div>
+    </section>
+    <section class="section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container-page">
+        <div class="text-center max-w-3xl mx-auto" data-reveal>
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Testimonials</span>
+          <h2 class="display-title" id="testimonials-title">Kind words, on the record.</h2>
+          <p class="section-sub mx-auto">From the people who saw the commits, the rewrites and the 2 a.m. deploy checks.</p>
+        </div>
+
+        <!-- Illustrative testimonials — replace with real quotes and names before publishing. -->
+        <div class="quotes-shell" data-reveal>
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+          <div class="quote-slides" aria-live="polite">
+            <figure class="quote-slide is-active">
+              <blockquote class="quote-text">Ashik treats reliability as a feature, not an afterthought. The uptime monitor he built didn't just alert us — it made the whole team calmer.</blockquote>
+              <figcaption class="quote-attrib">
+                <span class="quote-avatar" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-users"></use></svg></span>
+                <span class="quote-person">
+                  <span class="quote-name">Project teammate</span>
+                  <span class="quote-role">AIUB CSE</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <figure class="quote-slide">
+              <blockquote class="quote-text">He reads the boring parts of the spec, asks the awkward questions, and then ships something that actually holds up under review.</blockquote>
+              <figcaption class="quote-attrib">
+                <span class="quote-avatar" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-graduation"></use></svg></span>
+                <span class="quote-person">
+                  <span class="quote-name">Faculty research mentor</span>
+                  <span class="quote-role">AIUB · Dept. of CSE</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <figure class="quote-slide">
+              <blockquote class="quote-text">Our WAF experiments only worked because Ashik kept the data honest. When the numbers misbehaved, he rebuilt the test, not the story.</blockquote>
+              <figcaption class="quote-attrib">
+                <span class="quote-avatar" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-shield"></use></svg></span>
+                <span class="quote-person">
+                  <span class="quote-name">Co-author</span>
+                  <span class="quote-role">WAF research paper</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <figure class="quote-slide">
+              <blockquote class="quote-text">Most people hand over code. Ashik handed over a README, a test suite and a deployment that just ran.</blockquote>
+              <figcaption class="quote-attrib">
+                <span class="quote-avatar" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-code"></use></svg></span>
+                <span class="quote-person">
+                  <span class="quote-name">Project client</span>
+                  <span class="quote-role">CampusNest</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <figure class="quote-slide">
+              <blockquote class="quote-text">First to volunteer for the unglamorous work, last to leave when something breaks. That combination is rarer than it sounds.</blockquote>
+              <figcaption class="quote-attrib">
+                <span class="quote-avatar" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-star"></use></svg></span>
+                <span class="quote-person">
+                  <span class="quote-name">Core member</span>
+                  <span class="quote-role">Computer Club · AIUB</span>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="quote-controls">
+            <button type="button" class="nav-btn" id="quotePrev" aria-label="Previous testimonial">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            </button>
+            <span class="quote-counter mono" id="quoteCounter">01 / 05</span>
+            <button type="button" class="nav-btn" id="quoteNext" aria-label="Next testimonial">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- @@FOOTER@@ -->
-  <!-- @@FLOATING@@ -->
-  <!-- @@DIALOGS@@ -->
-  <!-- @@SCRIPTS@@ -->
+  <footer class="site-footer" id="contact" aria-labelledby="footer-heading">
+    <div class="container-page">
+      <h2 id="footer-heading" class="sr-only">Contact and site links</h2>
+
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Navigation</p>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a class="footer-link" href="#home">Home</a>
+            <a class="footer-link" href="#work">Selected work</a>
+            <a class="footer-link" href="#services">What I do</a>
+            <a class="footer-link" href="#stack">Tech arsenal</a>
+            <a class="footer-link" href="#github">GitHub activity</a>
+            <a class="footer-link" href="#credentials">Credentials</a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="footer-title">Connect</p>
+          <div class="footer-links">
+            <a class="footer-link" href="mailto:ashiqur.md.rahman01@gmail.com">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"></use></svg>
+              Email me
+            </a>
+            <a class="footer-link" href="https://github.com/AshikRahmanOP" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"></use></svg>
+              github.com/AshikRahmanOP
+            </a>
+            <a class="footer-link" href="https://linkedin.com/in/md-ashiqur-rahman-836532383" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+              LinkedIn profile
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-title">Workspace</p>
+          <p class="m-0 text-sm text-heading">Dhaka, Bangladesh</p>
+          <p class="m-0 mt-1 font-mono text-[10px] text-faint">Asia/Dhaka · UTC+6</p>
+          <div class="clock-line">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="clock-time" id="clock">09:09 PM</span>
+            <span class="clock-sep" aria-hidden="true">·</span>
+            <span>git: open to work</span>
+          </div>
+          <p class="mt-3 text-[11px] text-faint">Available full-time, on-site from Jan 2027.</p>
+        </div>
+
+        <div>
+          <p class="footer-title">Say hello</p>
+          <p class="m-0 mb-2 font-mono text-[10px] text-faint">$ contact --email</p>
+          <div class="copy-shell">
+            <span class="copy-prompt" aria-hidden="true">$</span>
+            <input class="copy-input" id="emailInput" type="text" value="ashiqur.md.rahman01@gmail.com" readonly aria-label="Email address: ashiqur.md.rahman01@gmail.com" />
+            <button type="button" class="copy-btn" id="copyBtn" aria-label="Copy email address">COPY</button>
+          </div>
+          <p class="copy-note">Usually replies within a day. Open to IT / cloud internships.</p>
+          <p class="sr-only" id="copyStatus" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="name-stage" data-reveal>
+        <div class="sticker sticker-terminal" style="--rot:-6deg" aria-hidden="true">
+          <div class="term-bar">
+            <i></i><i></i><i></i>
+            <span>ashik@dhaka</span>
+          </div>
+          <div class="term-body">
+            <span style="color: var(--accent)">$</span> git status<br />
+            <span style="color: var(--success)">✓</span> branch: open-to-work
+          </div>
+        </div>
+
+        <div class="sticker sticker-dev" style="--rot:9deg" aria-hidden="true">
+          <span class="dev-sub">// PORTFOLIO</span>
+          <span class="dev-word">DEV</span>
+          <span class="dev-sub">2026</span>
+        </div>
+
+        <div class="sticker sticker-mug" style="--rot:7deg" aria-hidden="true">
+          <span class="mug-steam"><i></i><i></i></span>
+          <span class="mug-body">{ }</span>
+        </div>
+
+        <p class="giant-name" aria-hidden="true">ASHIK</p>
+        <span class="sr-only">Md. Ashiqur Rahman</span>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="m-0">© <span id="year">2026</span> Md. Ashiqur Rahman · Built in Dhaka</p>
+        <div class="footer-legal">
+          <a href="https://github.com/AshikRahmanOP/Portfolio" target="_blank" rel="noopener noreferrer">Site source</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="floating-actions">
+    <button type="button" class="to-top" id="toTop" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+    </button>
+    <a class="contact-fab" href="mailto:ashiqur.md.rahman01@gmail.com?subject=Hello%20Ashik" aria-label="Email Ashik" title="Say hello">
+      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-mail"></use></svg>
+      <span class="online-dot" aria-hidden="true"></span>
+    </a>
+  </div>
+
+  <dialog id="introDialog" aria-labelledby="introTitle">
+    <div class="dialog-card">
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close showreel dialog">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </form>
+      <p class="dialog-eyebrow">Showreel</p>
+      <h2 class="dialog-title" id="introTitle">30 seconds, coming soon.</h2>
+      <p class="dialog-text">The reel is still being cut. Until then: six projects, a working uptime monitor and a WAF paper under review.</p>
+      <div class="dialog-actions">
+        <a class="btn btn-primary" href="#work" data-close-dialog>
+          See the work
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+        </a>
+        <a class="btn btn-outline" href="mailto:ashiqur.md.rahman01@gmail.com?subject=Hello%20Ashik">Email me</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="credDialog" aria-labelledby="dlgTitle">
+    <div class="dialog-card">
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close credential preview">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </form>
+      <p class="dialog-eyebrow">Credential preview</p>
+      <h2 class="dialog-title" id="dlgTitle">Account for the Data, Not the Request</h2>
+      <div class="dlg-preview">
+        <span class="dlg-mark" id="dlgMark">WAF</span>
+        <span class="dlg-meta">
+          <span class="dlg-name" id="dlgName">Journal paper · 5-member team with faculty</span>
+          <span class="dlg-sub" id="dlgSub">RESEARCH · 2026</span>
+        </span>
+      </div>
+      <div class="cred-meta mt-4" style="justify-content: flex-start">
+        <span class="cred-chip" id="dlgType">Journal paper</span>
+        <span class="cred-date-label" id="dlgDate">2026</span>
+        <span class="cred-status" id="dlgStatusWrap" data-tone="amber">
+          <span class="sdot" aria-hidden="true"></span>
+          <span id="dlgStatus">Under review</span>
+        </span>
+      </div>
+      <p class="dialog-text" id="dlgDesc">A hybrid firewall that limits credentialed data extraction. Authorised exports pulled 40,000 of 50,000 records; per-role exposure limits blocked 93.7% of 16 extraction strategies with no false positives.</p>
+      <div class="dialog-actions">
+        <a class="btn btn-primary" id="dlgVerify" href="https://github.com/AshikRahmanOP" target="_blank" rel="noopener noreferrer">
+          Open issuer page
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+        </a>
+        <form method="dialog">
+          <button type="submit" class="btn btn-outline">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (selector, context = document) => context.querySelector(selector);
+      const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
+      const pad = (value) => String(value).padStart(2, '0');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- Footer year ---------- */
+      const yearEl = $('#year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      /* ---------- Reveal on scroll ---------- */
+      const revealEls = $$('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-in'));
+      }
+
+      /* ---------- Full-screen menu ---------- */
+      const menu = $('#siteMenu');
+      const menuBtn = $('#menuBtn');
+      const menuClose = $('#menuClose');
+      let lastFocused = null;
+
+      const menuFocusables = () => $$('a[href], button:not([disabled])', menu).filter((el) => el.offsetParent !== null);
+
+      function openMenu() {
+        lastFocused = document.activeElement;
+        menu.classList.add('is-open');
+        menu.setAttribute('aria-hidden', 'false');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(() => menuClose.focus(), 80);
+      }
+
+      function closeMenu(restoreFocus = true) {
+        if (!menu.classList.contains('is-open')) return;
+        menu.classList.remove('is-open');
+        menu.setAttribute('aria-hidden', 'true');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        if (restoreFocus) {
+          if (lastFocused instanceof HTMLElement && lastFocused !== document.body) lastFocused.focus();
+          else menuBtn.focus();
+        }
+      }
+
+      if (menu && menuBtn && menuClose) {
+        menuBtn.addEventListener('click', openMenu);
+        menuClose.addEventListener('click', () => closeMenu());
+        $$('a', menu).forEach((link) => link.addEventListener('click', () => closeMenu(false)));
+
+        document.addEventListener('keydown', (event) => {
+          if (!menu.classList.contains('is-open')) return;
+          if (event.key === 'Escape') {
+            closeMenu();
+            return;
+          }
+          if (event.key !== 'Tab') return;
+          const focusables = menuFocusables();
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        });
+      }
+
+      /* ---------- Language pill ---------- */
+      const langWrap = $('#langWrap');
+      const langBtn = $('#langBtn');
+      const langMenu = $('#langMenu');
+      const setLangOpen = (open) => {
+        if (!langMenu || !langBtn) return;
+        langMenu.classList.toggle('is-open', open);
+        langBtn.setAttribute('aria-expanded', String(open));
+      };
+
+      if (langWrap && langBtn && langMenu) {
+        langBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          setLangOpen(!langMenu.classList.contains('is-open'));
+        });
+        document.addEventListener('click', (event) => {
+          if (!langWrap.contains(event.target)) setLangOpen(false);
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') setLangOpen(false);
+        });
+        $$('.lang-option', langMenu).forEach((option) => {
+          option.addEventListener('click', () => setLangOpen(false));
+        });
+      }
+
+      /* ---------- Count-up stats ---------- */
+      const counters = $$('[data-count]');
+      const formatNumber = (value, decimals) => Number(value).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+
+      function runCounter(el) {
+        const target = parseFloat(el.dataset.count || '0');
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        if (reduceMotion) {
+          el.textContent = formatNumber(target, decimals);
+          return;
+        }
+        const duration = 1500;
+        let startTime = null;
+        const step = (timestamp) => {
+          if (startTime === null) startTime = timestamp;
+          const progress = Math.min((timestamp - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          el.textContent = formatNumber(target * eased, decimals);
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = formatNumber(target, decimals);
+        };
+        requestAnimationFrame(step);
+      }
+
+      if (counters.length) {
+        if ('IntersectionObserver' in window) {
+          const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              runCounter(entry.target);
+              observer.unobserve(entry.target);
+            });
+          }, { threshold: 0.55 });
+          counters.forEach((el) => counterObserver.observe(el));
+        } else {
+          counters.forEach(runCounter);
+        }
+      }
+
+      /* ---------- Folders + fanned tool chips ---------- */
+      const arsenalCards = $$('[data-arsenal]');
+
+      function layoutFan(card) {
+        const chips = $$('.tech-chip', card);
+        if (!chips.length) return;
+        const stage = $('.arsenal-stage', card);
+        const width = stage ? stage.clientWidth : card.clientWidth;
+        const radius = Math.max(76, Math.min(104, width * 0.3));
+        const start = 154;
+        const end = 26;
+        chips.forEach((chip, index) => {
+          const t = chips.length === 1 ? 0.5 : index / (chips.length - 1);
+          const angle = (start + (end - start) * t) * Math.PI / 180;
+          const x = Math.cos(angle) * radius;
+          const y = -Math.sin(angle) * radius;
+          const rotation = (angle * 180 / Math.PI - 90) * 0.32;
+          chip.style.setProperty('--tx', x.toFixed(1) + 'px');
+          chip.style.setProperty('--ty', y.toFixed(1) + 'px');
+          chip.style.setProperty('--rot', rotation.toFixed(1) + 'deg');
+          chip.style.setProperty('--i', String(index));
+        });
+      }
+
+      arsenalCards.forEach((card) => {
+        layoutFan(card);
+        const toggle = $('.fan-toggle', card);
+        if (!toggle) return;
+        toggle.addEventListener('click', () => {
+          const open = card.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(open));
+          const label = $('.toggle-label', toggle);
+          const symbol = $('.toggle-sym', toggle);
+          if (label) label.textContent = open ? 'Close' : 'Open';
+          if (symbol) symbol.textContent = open ? '×' : '+';
+        });
+      });
+
+      let fanResizeFrame;
+      window.addEventListener('resize', () => {
+        cancelAnimationFrame(fanResizeFrame);
+        fanResizeFrame = requestAnimationFrame(() => arsenalCards.forEach(layoutFan));
+      });
+
+      /* ---------- GitHub contribution grid (placeholder data) ---------- */
+      const ghGrid = $('#ghGrid');
+      if (ghGrid) {
+        const ghMonths = $('#ghMonths');
+        const ghTotal = $('#ghTotal');
+        const ghScroll = $('#ghScroll');
+        const today = new Date();
+        today.setHours(12, 0, 0, 0);
+        const end = new Date(today);
+        end.setDate(end.getDate() + (6 - end.getDay()));
+        const start = new Date(end);
+        start.setDate(start.getDate() - 370);
+        const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'short' });
+
+        const seededRandom = (date) => {
+          let h = (date.getFullYear() * 372 + (date.getMonth() + 1) * 31 + date.getDate()) >>> 0;
+          h = Math.imul(h ^ (h >>> 16), 2246822507);
+          h = Math.imul(h ^ (h >>> 13), 3266489909);
+          h ^= h >>> 16;
+          return (h >>> 0) / 4294967296;
+        };
+
+        const fragment = document.createDocumentFragment();
+        let total = 0;
+        let previousMonth = -1;
+
+        for (let week = 0; week < 53; week += 1) {
+          const weekStart = new Date(start);
+          weekStart.setDate(start.getDate() + week * 7);
+
+          if (week > 0 && week < 53 && weekStart.getMonth() !== previousMonth) {
+            const label = document.createElement('span');
+            label.textContent = monthFormat.format(weekStart);
+            label.style.gridColumn = String(week + 1);
+            if (ghMonths) ghMonths.appendChild(label);
+          }
+          previousMonth = weekStart.getMonth();
+
+          for (let day = 0; day < 7; day += 1) {
+            const date = new Date(start);
+            date.setDate(start.getDate() + week * 7 + day);
+            let count = 0;
+
+            if (date <= today) {
+              const r = seededRandom(date);
+              if (r >= 0.3) {
+                if (r < 0.55) count = 1 + Math.floor((r - 0.3) * 10);
+                else if (r < 0.82) count = 4 + Math.floor((r - 0.55) * 20);
+                else count = 10 + Math.floor((r - 0.82) * 30);
+                if (date.getDay() === 0 || date.getDay() === 6) count = Math.round(count * 0.6);
+              }
+            }
+
+            total += count;
+            const level = count === 0 ? 0 : count < 3 ? 1 : count < 6 ? 2 : count < 10 ? 3 : 4;
+            const cell = document.createElement('div');
+            cell.className = 'contrib';
+            cell.dataset.level = String(level);
+            cell.title = count + (count === 1 ? ' contribution on ' : ' contributions on ') + dateFormat.format(date);
+            cell.setAttribute('aria-hidden', 'true');
+            fragment.appendChild(cell);
+          }
+        }
+
+        ghGrid.appendChild(fragment);
+        ghGrid.setAttribute('aria-label', total.toLocaleString('en-US') + ' contributions in the last year');
+        if (ghTotal) ghTotal.textContent = total.toLocaleString('en-US');
+
+        requestAnimationFrame(() => {
+          if (ghScroll && ghScroll.scrollWidth > ghScroll.clientWidth + 4) {
+            ghScroll.scrollLeft = ghScroll.scrollWidth;
+          }
+        });
+      }
+
+      /* ---------- Credentials carousel ---------- */
+      const credCards = $$('.cred-card');
+      if (credCards.length) {
+        const creds = credCards.map((card) => ({ ...card.dataset }));
+        const credType = $('#credType');
+        const credDate = $('#credDate');
+        const credStatusWrap = $('#credStatusWrap');
+        const credStatus = $('#credStatus');
+        const credTitle = $('#credTitle');
+        const credIssuer = $('#credIssuer');
+        const credDesc = $('#credDesc');
+        const credVerify = $('#credVerify');
+        const credCounter = $('#credCounter');
+        const credPrev = $('#credPrev');
+        const credNext = $('#credNext');
+        const credThumbs = $('#credThumbs');
+        let credIndex = 0;
+
+        if (credThumbs) {
+          creds.forEach((credential, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'cred-thumb';
+            button.innerHTML = '<span>' + pad(index + 1) + '</span><span class="thumb-label">' + credential.short + '</span>';
+            button.setAttribute('aria-label', 'Show credential: ' + credential.title);
+            button.addEventListener('click', () => renderCredential(index));
+            credThumbs.appendChild(button);
+          });
+        }
+
+        function renderCredential(index) {
+          const total = credCards.length;
+          credIndex = (index + total) % total;
+
+          credCards.forEach((card, i) => {
+            let pos = i - credIndex;
+            if (pos > total / 2) pos -= total;
+            if (pos < -total / 2) pos += total;
+            const abs = Math.abs(pos);
+            const scale = pos === 0 ? 1 : Math.max(0.72, 0.86 - (abs - 1) * 0.07);
+            card.style.transform = 'translate(calc(-50% + ' + (pos * 54) + '%), -50%) rotateY(' + (pos * -22) + 'deg) translateZ(' + (-abs * 80) + 'px) scale(' + scale + ')';
+            card.style.opacity = String(pos === 0 ? 1 : abs === 1 ? 0.55 : abs === 2 ? 0.18 : 0);
+            card.style.zIndex = String(10 - abs);
+            card.classList.toggle('is-active', pos === 0);
+            card.setAttribute('aria-pressed', pos === 0 ? 'true' : 'false');
+            card.tabIndex = pos === 0 ? 0 : -1;
+          });
+
+          const credential = creds[credIndex];
+          if (credType) credType.textContent = credential.type;
+          if (credDate) credDate.textContent = credential.date;
+          if (credStatus) credStatus.textContent = credential.status;
+          if (credStatusWrap) credStatusWrap.dataset.tone = credential.tone || 'green';
+          if (credTitle) credTitle.textContent = credential.title;
+          if (credIssuer) credIssuer.textContent = credential.issuer;
+          if (credDesc) credDesc.textContent = credential.desc;
+          if (credVerify) {
+            credVerify.href = credential.href;
+            credVerify.setAttribute('aria-label', 'Verify ' + credential.title);
+          }
+          if (credCounter) credCounter.textContent = pad(credIndex + 1) + ' / ' + pad(total);
+
+          if (credThumbs) {
+            $$('.cred-thumb', credThumbs).forEach((thumb, i) => {
+              thumb.classList.toggle('is-active', i === credIndex);
+              thumb.setAttribute('aria-pressed', i === credIndex ? 'true' : 'false');
+            });
+          }
+        }
+
+        credCards.forEach((card, index) => {
+          card.addEventListener('click', () => {
+            if (index !== credIndex) renderCredential(index);
+          });
+        });
+        if (credPrev) credPrev.addEventListener('click', () => renderCredential(credIndex - 1));
+        if (credNext) credNext.addEventListener('click', () => renderCredential(credIndex + 1));
+        renderCredential(0);
+
+        let credVisible = false;
+        if ('IntersectionObserver' in window) {
+          const credObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => { credVisible = entry.isIntersecting; });
+          }, { threshold: 0.25 });
+          const credSection = $('#credentials');
+          if (credSection) credObserver.observe(credSection);
+        }
+
+        document.addEventListener('keydown', (event) => {
+          if (!credVisible) return;
+          if (document.querySelector('dialog[open]')) return;
+          const target = event.target;
+          if (target instanceof HTMLElement && (target.matches('input, textarea, select') || target.isContentEditable)) return;
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            renderCredential(credIndex - 1);
+          } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            renderCredential(credIndex + 1);
+          }
+        });
+
+        const credInspect = $('#credInspect');
+        const credDialog = $('#credDialog');
+        if (credInspect && credDialog) {
+          credInspect.addEventListener('click', () => {
+            const credential = creds[credIndex];
+            const dlgTitle = $('#dlgTitle');
+            const dlgMark = $('#dlgMark');
+            const dlgName = $('#dlgName');
+            const dlgSub = $('#dlgSub');
+            const dlgType = $('#dlgType');
+            const dlgDate = $('#dlgDate');
+            const dlgStatusWrap = $('#dlgStatusWrap');
+            const dlgStatus = $('#dlgStatus');
+            const dlgDesc = $('#dlgDesc');
+            const dlgVerify = $('#dlgVerify');
+            if (dlgTitle) dlgTitle.textContent = credential.title;
+            if (dlgMark) dlgMark.textContent = credential.mark;
+            if (dlgName) dlgName.textContent = credential.issuer;
+            if (dlgSub) dlgSub.textContent = credential.type.toUpperCase() + ' · ' + credential.date;
+            if (dlgType) dlgType.textContent = credential.type;
+            if (dlgDate) dlgDate.textContent = credential.date;
+            if (dlgStatus) dlgStatus.textContent = credential.status;
+            if (dlgStatusWrap) dlgStatusWrap.dataset.tone = credential.tone || 'green';
+            if (dlgDesc) dlgDesc.textContent = credential.desc;
+            if (dlgVerify) {
+              dlgVerify.href = credential.href;
+              dlgVerify.setAttribute('aria-label', 'Open issuer page for ' + credential.title);
+            }
+            credDialog.showModal();
+          });
+        }
+      }
+
+      /* ---------- Testimonials ---------- */
+      const quoteSlides = $$('.quote-slide');
+      if (quoteSlides.length) {
+        const quoteCounter = $('#quoteCounter');
+        const quotePrev = $('#quotePrev');
+        const quoteNext = $('#quoteNext');
+        let quoteIndex = 0;
+
+        function showQuote(index) {
+          quoteIndex = (index + quoteSlides.length) % quoteSlides.length;
+          quoteSlides.forEach((slide, i) => {
+            const active = i === quoteIndex;
+            slide.classList.toggle('is-active', active);
+            slide.setAttribute('aria-hidden', String(!active));
+          });
+          if (quoteCounter) quoteCounter.textContent = pad(quoteIndex + 1) + ' / ' + pad(quoteSlides.length);
+        }
+
+        showQuote(0);
+        if (quotePrev) quotePrev.addEventListener('click', () => showQuote(quoteIndex - 1));
+        if (quoteNext) quoteNext.addEventListener('click', () => showQuote(quoteIndex + 1));
+      }
+
+      /* ---------- Live Dhaka clock ---------- */
+      const clockEl = $('#clock');
+      if (clockEl) {
+        const clockFormat = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Dhaka',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+        const updateClock = () => {
+          clockEl.textContent = clockFormat.format(new Date());
+        };
+        updateClock();
+        window.setInterval(updateClock, 1000);
+      }
+
+      /* ---------- Copy email ---------- */
+      const copyBtn = $('#copyBtn');
+      const emailInput = $('#emailInput');
+      const copyStatus = $('#copyStatus');
+      if (copyBtn && emailInput) {
+        let copyTimer;
+        const copyEmail = async () => {
+          const email = emailInput.value;
+          let copied = false;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(email);
+              copied = true;
+            }
+          } catch (error) {
+            copied = false;
+          }
+          if (!copied) {
+            try {
+              emailInput.focus();
+              emailInput.select();
+              emailInput.setSelectionRange(0, email.length);
+              copied = document.execCommand('copy');
+            } catch (error) {
+              copied = false;
+            }
+          }
+          copyBtn.classList.toggle('is-copied', copied);
+          copyBtn.textContent = copied ? 'COPIED ✓' : 'SELECT';
+          if (copyStatus) copyStatus.textContent = copied
+            ? 'Email address copied to clipboard.'
+            : 'Copy failed. The address is selected — press Ctrl+C or Command+C.';
+          window.clearTimeout(copyTimer);
+          copyTimer = window.setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.textContent = 'COPY';
+            if (copyStatus) copyStatus.textContent = '';
+          }, 1800);
+        };
+        copyBtn.addEventListener('click', copyEmail);
+      }
+
+      /* ---------- Back to top ---------- */
+      const toTop = $('#toTop');
+      if (toTop) {
+        let scrollFrame = false;
+        const updateToTop = () => {
+          const show = window.scrollY > 600;
+          toTop.classList.toggle('is-visible', show);
+          toTop.setAttribute('aria-hidden', String(!show));
+          toTop.tabIndex = show ? 0 : -1;
+          scrollFrame = false;
+        };
+        window.addEventListener('scroll', () => {
+          if (scrollFrame) return;
+          scrollFrame = true;
+          requestAnimationFrame(updateToTop);
+        }, { passive: true });
+        updateToTop();
+        toTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      }
+
+      /* ---------- Keep floating actions clear of the footer ---------- */
+      const floatingActions = $('.floating-actions');
+      const footerSection = $('#contact');
+      if (floatingActions && footerSection && 'IntersectionObserver' in window) {
+        const footerObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            floatingActions.classList.toggle('is-hidden', entry.isIntersecting);
+          });
+        }, { threshold: 0.02 });
+        footerObserver.observe(footerSection);
+      }
+
+      /* ---------- Dialogs ---------- */
+      const introBtn = $('#introBtn');
+      const introDialog = $('#introDialog');
+      if (introBtn && introDialog && typeof introDialog.showModal === 'function') {
+        introBtn.addEventListener('click', () => introDialog.showModal());
+      }
+
+      $$('dialog').forEach((dialog) => {
+        dialog.addEventListener('click', (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+      });
+
+      $$('[data-close-dialog]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const dialog = el.closest('dialog');
+          if (dialog) dialog.close();
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
